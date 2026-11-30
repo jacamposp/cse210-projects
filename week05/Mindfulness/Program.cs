@@ -1,3 +1,9 @@
+// Exceeding requirements:
+// - Input validation for the session duration: if the user types something that
+//   is not a whole number greater than 0 (for example "abc", "-5" or an empty line),
+//   the program shows a message and asks again instead of crashing.
+//   This logic lives in the base Activity class, so all activities get it.
+
 using System;
 
 class Program

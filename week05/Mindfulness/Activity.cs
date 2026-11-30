@@ -21,7 +21,7 @@ public class Activity
         Console.WriteLine(_description);
         Console.WriteLine();
         Console.Write("How long, in seconds, would you like for your session? ");
-        _duration = int.Parse(Console.ReadLine());
+        _duration = GetValidDuration();
 
         Console.Clear();
         Console.WriteLine("Get ready...");
@@ -67,6 +67,22 @@ public class Activity
             Console.Write(i);
             Thread.Sleep(1000);
             Console.Write("\b \b");
+        }
+    }
+
+    private int GetValidDuration()
+    {
+        while (true)
+        {
+            Console.Write("How long, in seconds, would you like for your session? ");
+            string input = Console.ReadLine();
+
+            if (int.TryParse(input, out int seconds) && seconds > 0)
+            {
+                return seconds;
+            }
+
+            Console.WriteLine("Please enter a valid whole number greater than 0.");
         }
     }
 }
