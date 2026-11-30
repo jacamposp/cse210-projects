@@ -20,7 +20,6 @@ public class Activity
         Console.WriteLine();
         Console.WriteLine(_description);
         Console.WriteLine();
-        Console.Write("How long, in seconds, would you like for your session? ");
         _duration = GetValidDuration();
 
         Console.Clear();
